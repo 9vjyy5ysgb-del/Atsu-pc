@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="ATSU PC — your personal workspace for phone and computer.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<title>ATSU PC</title>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">A</div><div><b>ATSU PC</b><small>PERSONAL WORKSPACE</small></div></div>
+    <nav id="sideNav">
+      <button class="nav-item active" data-view="home">⌂ <span>Home</span></button>
+      <button class="nav-item" data-view="remote">▣ <span>Remote computer</span><i class="badge">Setup</i></button>
+      <button class="nav-item" data-view="devices">⌁ <span>Devices</span></button>
+      <button class="nav-item" data-view="files">▤ <span>My files</span></button>
+      <button class="nav-item" data-view="notes">✎ <span>Notes</span></button>
+      <button class="nav-item" data-view="tools">⊞ <span>Tools</span></button>
+    </nav>
+    <div class="sidebar-foot"><span class="status-dot"></span> Workspace ready <small>Version 0.1 prototype</small></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button id="menuBtn" class="icon-btn" aria-label="Open menu">☰</button><div class="crumb">Workspace <span>/</span> <b id="pageName">Home</b></div><div class="top-right"><span class="online-pill">● Local mode</span><div class="avatar">A</div></div></header>
+    <section class="content">
+      <section class="view active" id="view-home">
+        <div class="welcome"><div><p class="eyebrow">YOUR PERSONAL WORKSPACE</p><h1>Welcome to ATSU PC.</h1><p class="muted">Your documents, notes and everyday tools in one place.</p></div><div class="welcome-icon">A<span>+</span></div></div>
+        <div class="stat-grid"><article class="stat-card"><span class="stat-icon">▤</span><small>MY FILES</small><strong id="fileCount">0</strong><em>Files added on this device</em></article><article class="stat-card"><span class="stat-icon">✎</span><small>MY NOTES</small><strong id="noteCount">0</strong><em>Notes saved locally</em></article><article class="stat-card"><span class="stat-icon">▣</span><small>COMPUTER LINK</small><strong class="pending">Not connected</strong><em>Windows setup required</em></article></div>
+        <h2>Quick access</h2><div class="quick-grid">
+          <button class="quick-card" data-go="files"><span>▤</span><b>My files</b><small>Choose and keep track of documents</small></button>
+          <button class="quick-card" data-go="notes"><span>✎</span><b>Notes</b><small>Write and save quick notes</small></button>
+          <button class="quick-card" data-go="tools"><span>⊞</span><b>Everyday tools</b><small>Calculator and text pad</small></button>
+          <button class="quick-card" data-go="remote"><span>▣</span><b>Connect a computer</b><small>Prepare remote access</small></button>
+        </div>
+        <div class="notice"><b>Prototype notice</b><p>ATSU PC currently saves notes in this browser and lets you select files from your device. Remote computer control and cloud syncing are not active yet; they need a secure Windows companion program and pairing.</p></div>
+      </section>
+      <section class="view" id="view-remote">
+        <div class="section-head"><div><p class="eyebrow">DEVICE CONNECTION</p><h1>Remote computer</h1><p class="muted">Prepare to connect your Windows laptop to your iPhone.</p></div><span class="large-icon">▣</span></div>
+        <div class="connection-card"><div class="connection-art">▣</div><h2>No computer connected</h2><p class="muted">When your Windows laptop is ready, install the ATSU PC companion and pair it with this workspace.</p><div class="steps"><div><b>01</b><span><strong>Install the Windows companion</strong><small>The companion will run on your laptop.</small></span></div><div><b>02</b><span><strong>Pair your devices</strong><small>Use a one-time pairing code on the same account.</small></span></div><div><b>03</b><span><strong>Start a secure session</strong><small>Approve access on your computer before controlling it.</small></span></div></div><button class="primary-btn" id="pairBtn">I have a Windows laptop</button><p class="tiny muted">Remote access is not enabled in this prototype. Do not enter passwords or private access codes here.</p></div>
+      </section>
+      <section class="view" id="view-devices">
+        <div class="section-head"><div><p class="eyebrow">CONSENT-BASED DEVICE MANAGEMENT</p><h1>Connected devices</h1><p class="muted">Add devices you own or have clear permission to manage.</p></div><span class="large-icon">⌁</span></div>
+        <div class="notice"><b>Permission comes first</b><p>Each device must be set up by its owner or an authorised administrator. Adding a device here does not secretly connect to it or enable monitoring.</p></div>
+        <div class="device-form-card">
+          <h2>Add a device</h2>
+          <form id="deviceForm" class="device-form">
+            <label>Device name<input id="deviceName" required maxlength="40" placeholder="e.g. My Windows laptop"></label>
+            <label>Device type<select id="deviceType"><option value="Windows laptop">Windows laptop</option><option value="Android phone">Android phone</option><option value="iPhone">iPhone</option><option value="Other">Other</option></select></label>
+            <label class="consent-check"><input id="deviceConsent" type="checkbox" required><span>I confirm that I own this device or have the owner's permission to add and manage it.</span></label>
+            <button class="primary-btn" type="submit">＋ Add authorised device</button>
+          </form>
+        </div>
+        <h2 class="device-list-title">Your device list</h2>
+        <div id="deviceList" class="device-list"><div class="empty-state"><span>⌁</span><b>No devices added</b><p>Add a device above to begin its authorised setup.</p></div></div>
+        <p class="tiny muted">Version 0.2 stores this device list only in this browser. Live location, battery, app activity, alerts and remote control are not connected yet. They require a companion app or approved device-management enrolment on each device.</p>
+      </section>
+      <section class="view" id="view-files">
+        <div class="section-head"><div><p class="eyebrow">YOUR DOCUMENTS</p><h1>My files</h1><p class="muted">Select files from your phone or computer. Files are not uploaded.</p></div><label class="primary-btn upload-btn">＋ Add files<input id="fileInput" type="file" multiple hidden></label></div>
+        <div class="file-toolbar"><input id="fileSearch" class="search" placeholder="Search selected files…" aria-label="Search files"><span id="fileTotal" class="muted">0 files selected</span></div>
+        <div id="fileList" class="file-list"><div class="empty-state"><span>▤</span><b>No files selected yet</b><p>Choose documents, PDFs or pictures using “Add files”.</p></div></div>
+        <p class="tiny muted">For privacy, this prototype only displays file names and details selected in the current session. It does not store file contents.</p>
+      </section>
+      <section class="view" id="view-notes">
+        <div class="section-head"><div><p class="eyebrow">QUICK THOUGHTS</p><h1>My notes</h1><p class="muted">Create notes and keep them on this device.</p></div><button class="primary-btn" id="newNote">＋ New note</button></div>
+        <div class="notes-layout"><div id="notesList" class="notes-list"></div><div class="editor-card"><input id="noteTitle" class="title-input" placeholder="Note title"><textarea id="noteBody" placeholder="Start writing here…"></textarea><div class="editor-foot"><span id="saveStatus" class="tiny muted">Saved on this device</span><button id="deleteNote" class="text-btn danger">Delete note</button></div></div></div>
+      </section>
+      <section class="view" id="view-tools">
+        <div class="section-head"><div><p class="eyebrow">PRODUCTIVITY</p><h1>Everyday tools</h1><p class="muted">Simple tools for everyday tasks.</p></div><span class="large-icon">⊞</span></div>
+        <div class="tools-grid"><article class="tool-card"><h2>Calculator</h2><input id="calcDisplay" class="calc-display" value="0" readonly><div class="calc-grid"><button data-calc="7">7</button><button data-calc="8">8</button><button data-calc="9">9</button><button class="operator" data-calc="/">÷</button><button data-calc="4">4</button><button data-calc="5">5</button><button data-calc="6">6</button><button class="operator" data-calc="*">×</button><button data-calc="1">1</button><button data-calc="2">2</button><button data-calc="3">3</button><button class="operator" data-calc="-">−</button><button data-calc="0">0</button><button data-calc=".">.</button><button class="operator" data-calc="C">C</button><button class="operator" data-calc="+">+</button><button class="equals" data-calc="=">=</button></div></article>
+        <article class="tool-card"><h2>Text pad</h2><p class="muted">Draft text and copy it when ready.</p><textarea id="textPad" class="text-pad" placeholder="Type something…"></textarea><button id="copyText" class="secondary-btn">Copy text</button><span id="copyStatus" class="tiny muted"></span></article></div>
+      </section>
+    </section>
+  </main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>

@@ -1,0 +1,10 @@
+{
+  "name": "ATSU PC",
+  "short_name": "ATSU PC",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#101827",
+  "description": "Your personal workspace for phone and computer.",
+  "icons": []
+}
